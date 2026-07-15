@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="PrimeZahn – moderne Zahnheilkunde in Kiel-Elmschenhagen. Prophylaxe, Zahnerhalt, ästhetische Zahnmedizin, Implantate & Zahnersatz. Sanft, persönlich, hell und freundlich. Jetzt Termin online buchen.">
+<title>PrimeZahn – Moderne Zahnheilkunde in Kiel</title>
+<style>
+/* ============================================================
+   PrimeZahn — Design System (light-first, friendly, professional)
+   Multi-page (hash-routed) company website
+   ============================================================ */
+:root{
+  --bg:#F7FAF9;--surface:#FFFFFF;--surface-2:#EEF6F2;--surface-3:#E0EFE9;
+  --ink:#133A37;--ink-soft:#4E6864;--ink-faint:#829893;
+  --brand:#0E8A7E;--brand-deep:#0A655C;--brand-bright:#15A493;
+  --accent:#EF875C;--accent-soft:#FBE3D6;--accent-ink:#8A4023;--mint-soft:#D6ECE3;
+  --line:rgba(19,58,55,.11);--line-2:rgba(19,58,55,.06);--ring:#EF875C;
+  --shadow-sm:0 1px 2px rgba(10,101,92,.06),0 2px 8px rgba(10,101,92,.05);
+  --shadow-md:0 12px 30px -14px rgba(10,101,92,.24);
+  --shadow-lg:0 30px 64px -26px rgba(10,101,92,.32);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Segoe UI","Helvetica Neue",system-ui,-apple-system,sans-serif;
+  --maxw:1180px;--pad:clamp(20px,5vw,64px);--radius:18px;--radius-lg:28px;--header-h:74px;
+}
+:root[data-theme="light"]{
+  --bg:#F7FAF9;--surface:#FFFFFF;--surface-2:#EEF6F2;--surface-3:#E0EFE9;
+  --ink:#133A37;--ink-soft:#4E6864;--ink-faint:#829893;
+  --brand:#0E8A7E;--brand-deep:#0A655C;--brand-bright:#15A493;
+  --accent:#EF875C;--accent-soft:#FBE3D6;--accent-ink:#8A4023;--mint-soft:#D6ECE3;
+  --line:rgba(19,58,55,.11);--line-2:rgba(19,58,55,.06);--ring:#EF875C;
+  --shadow-sm:0 1px 2px rgba(10,101,92,.06),0 2px 8px rgba(10,101,92,.05);
+  --shadow-md:0 12px 30px -14px rgba(10,101,92,.24);--shadow-lg:0 30px 64px -26px rgba(10,101,92,.32);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:light}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--ring);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.09;text-wrap:balance;margin:0}
+h1:focus{outline:none}
+p{margin:0 0 1rem}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:clamp(56px,8vw,108px);position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:.6em;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand);margin:0 0 1rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block;border-radius:2px}
+h2.title{font-size:clamp(2rem,4.4vw,3.1rem);letter-spacing:-.01em;margin-bottom:.5em;color:var(--ink)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--ink-soft);max-width:62ch;line-height:1.6}
+.center-head{text-align:center;max-width:62ch;margin-inline:auto}
+.center-head .eyebrow{justify-content:center}.center-head .lead{margin-inline:auto}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.85em 1.5em;border-radius:100px;font-weight:600;font-size:.98rem;border:1.5px solid transparent;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+.btn svg{width:1.1em;height:1.1em}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(14,138,126,.8)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--brand-deep)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.btn-light{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.32)}
+.btn-light:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.btn-lg{padding:1em 1.7em;font-size:1.02rem}
+.ph{position:relative;overflow:hidden;background:var(--surface-2);border-radius:var(--radius-lg)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* header */
+header.site{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:100;display:flex;align-items:center;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.site.scrolled{border-bottom-color:var(--line);box-shadow:var(--shadow-sm)}
+.header-inner{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
+.brand .mark{width:40px;height:40px;flex:none;filter:drop-shadow(0 4px 8px rgba(10,101,92,.22))}
+.brand b{color:var(--ink);font-weight:600}.brand i{color:var(--brand);font-style:normal}
+nav.primary{display:flex;align-items:center;gap:.2rem}
+nav.primary a{padding:.5em .8em;border-radius:100px;font-size:.94rem;font-weight:500;color:var(--ink-soft);transition:color .2s,background .2s}
+nav.primary a:hover{color:var(--brand)}
+nav.primary a.active{color:var(--brand);background:var(--surface-2)}
+.header-cta{display:flex;align-items:center;gap:.7rem}
+.header-phone{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.95rem;color:var(--ink)}
+.header-phone svg{width:1.1em;height:1.1em;color:var(--brand)}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);align-items:center;justify-content:center;color:var(--ink)}
+.nav-toggle svg{width:22px;height:22px}
+.mobile-nav{position:fixed;inset:var(--header-h) 0 0 0;z-index:99;background:var(--bg);padding:1.5rem var(--pad) 2rem;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;overflow-y:auto;display:flex;flex-direction:column;gap:.3rem}
+.mobile-nav.open{opacity:1;transform:none;pointer-events:auto}
+.mobile-nav a:not(.btn){padding:1em .4em;font-size:1.25rem;font-family:var(--serif);border-bottom:1px solid var(--line-2);color:var(--ink)}
+.mobile-nav a.active:not(.btn){color:var(--brand)}
+.mobile-nav .btn{margin-top:1.4rem}
+.mobile-nav .mob-contact{margin-top:1.6rem;color:var(--ink-soft);font-size:.95rem;line-height:1.9}
+/* page header (subpages) */
+.page-header{padding-top:calc(var(--header-h) + clamp(34px,5vw,64px));padding-bottom:clamp(30px,4vw,52px);background:linear-gradient(160deg,var(--surface-2),var(--surface-3));position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.page-header .deco{position:absolute;inset:0;opacity:.5;color:var(--brand)}
+.breadcrumb{display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--ink-faint);margin-bottom:1rem;position:relative;z-index:1;flex-wrap:wrap}
+.breadcrumb a:hover{color:var(--brand)}
+.breadcrumb .sep{opacity:.5}
+.page-header h1{font-size:clamp(2.1rem,4.6vw,3.3rem);letter-spacing:-.01em;color:var(--ink);position:relative;z-index:1}
+.page-header .lead{margin-top:.9rem;position:relative;z-index:1}
+/* hero (home) */
+.hero{position:relative;padding-top:calc(var(--header-h) + clamp(26px,5vw,60px));padding-bottom:clamp(36px,6vw,78px);overflow:hidden}
+.hero-blob{position:absolute;z-index:0;border-radius:50%;filter:blur(10px)}
+.hero-blob.b1{width:520px;height:520px;background:radial-gradient(circle,var(--mint-soft),transparent 68%);top:-160px;right:-120px;opacity:.5}
+.hero-blob.b2{width:360px;height:360px;background:radial-gradient(circle,var(--accent-soft),transparent 70%);bottom:-120px;left:-120px;opacity:.45}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,5vw,60px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.8vw,4.3rem);letter-spacing:-.02em;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--brand)}
+.hero .lead{margin-top:1.3rem;font-size:clamp(1.08rem,1.7vw,1.28rem)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.7rem;margin-top:2.3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.hero-fact b{font-family:var(--serif);font-size:1.7rem;color:var(--brand);line-height:1;display:block}
+.hero-fact span{font-size:.82rem;color:var(--ink-faint)}
+.hero-media{position:relative}
+.hero-media .ph{aspect-ratio:4/4.3;box-shadow:var(--shadow-lg);border-radius:32px}
+.hero-media .ph.alt{position:absolute;width:42%;aspect-ratio:1/1;right:-18px;bottom:-26px;border-radius:22px;box-shadow:var(--shadow-md);border:5px solid var(--bg)}
+.floating-card{position:absolute;top:22px;left:-24px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.7rem;z-index:2}
+.floating-card .fc-ic{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.floating-card .fc-ic svg{width:20px;height:20px}
+.floating-card b{display:block;font-size:.9rem;color:var(--ink)}.floating-card span{font-size:.76rem;color:var(--ink-faint)}
+.stars{color:var(--accent);letter-spacing:1px;font-size:.8rem}
+/* values */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.value .vicon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--surface-2);color:var(--brand);margin-bottom:1rem}
+.value .vicon svg{width:26px;height:26px}
+.value h3{font-size:1.16rem;margin-bottom:.4rem;color:var(--ink)}
+.value p{font-size:.94rem;color:var(--ink-soft);margin:0;line-height:1.55}
+.band-surface{background:var(--surface);border-block:1px solid var(--line)}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.split.rev .split-media{order:2}
+.split-media{position:relative}
+.split-media .ph.main{aspect-ratio:4/3.2;box-shadow:var(--shadow-lg)}
+.split-media .ph.inset{position:absolute;width:46%;aspect-ratio:4/3.4;right:-16px;bottom:-30px;border-radius:20px;box-shadow:var(--shadow-md);border:5px solid var(--bg)}
+.mini-badge{position:absolute;top:-18px;left:-14px;background:var(--brand);color:#fff;border-radius:16px;padding:.8rem 1rem;box-shadow:var(--shadow-md);z-index:2;max-width:170px}
+.mini-badge b{font-family:var(--serif);font-size:1.5rem;display:block;line-height:1}
+.mini-badge span{font-size:.76rem;opacity:.9}
+.feature-list{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:1.05rem}
+.feature-list li{display:flex;gap:.9rem;align-items:flex-start}
+.feature-list .fi{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;background:var(--brand);color:#fff;margin-top:2px}
+.feature-list .fi svg{width:16px;height:16px}
+.feature-list b{display:block;color:var(--ink);font-size:1.02rem}
+.feature-list span{color:var(--ink-soft);font-size:.93rem;line-height:1.5}
+/* quote band */
+.band{background:linear-gradient(155deg,var(--surface-2),var(--surface-3));position:relative;overflow:hidden;border-block:1px solid var(--line)}
+.band .wrap{position:relative;z-index:1;text-align:center;padding-block:clamp(52px,7vw,92px)}
+.band .qmark{font-family:var(--serif);font-size:5rem;line-height:.5;color:var(--brand);opacity:.35;height:.5em;display:block}
+.band blockquote{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.26;margin:1rem auto 1.4rem;max-width:22ch;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.band blockquote em{color:var(--accent);font-style:italic}
+.band .qby{font-size:.9rem;color:var(--ink-faint)}.band .qby b{color:var(--ink);font-weight:600}
+.band-deco{position:absolute;inset:0;opacity:.5;color:var(--brand)}
+/* leistungen */
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
+.tri{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/2.2;box-shadow:var(--shadow-sm);display:block}
+.tri img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tri:hover img{transform:scale(1.05)}
+.tri .cap{position:absolute;inset:auto 0 0 0;padding:1.4rem 1rem .9rem;color:#fff;font-family:var(--serif);font-size:1.15rem;background:linear-gradient(to top,rgba(8,40,37,.85),transparent)}
+.svc-group{margin-top:2.6rem}.svc-group:first-of-type{margin-top:0}
+.svc-group-label{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem}
+.svc-group-label h3{font-size:1rem;font-family:var(--sans);font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--brand)}
+.svc-group-label .ln{flex:1;height:1px;background:var(--line)}
+.svc-group-label .num{font-family:var(--serif);font-size:.95rem;color:var(--ink-faint)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,20px)}
+.svc-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;position:relative;overflow:hidden;width:100%;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:transparent}
+.svc-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.svc-card:hover::after{transform:scaleY(1)}
+.svc-ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);color:var(--brand);transition:background .3s,color .3s}
+.svc-card:hover .svc-ic{background:var(--brand);color:#fff}
+.svc-ic svg{width:25px;height:25px}
+.svc-card h4{font-size:1.2rem;color:var(--ink)}
+.svc-card p{font-size:.92rem;color:var(--ink-soft);margin:0;line-height:1.5;flex:1}
+.svc-more{display:inline-flex;align-items:center;gap:.4em;font-size:.86rem;font-weight:600;color:var(--brand);margin-top:.3rem}
+.svc-more svg{width:1em;height:1em;transition:transform .25s}
+.svc-card:hover .svc-more svg{transform:translateX(3px)}
+/* service detail */
+.detail-hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.detail-hero .ph{aspect-ratio:4/3;box-shadow:var(--shadow-lg)}
+.detail-ic{width:56px;height:56px;border-radius:15px;background:var(--brand);color:#fff;display:grid;place-items:center;margin-bottom:1.2rem}
+.detail-ic svg{width:28px;height:28px}
+.prose{max-width:70ch}
+.prose p{color:var(--ink-soft);line-height:1.72;font-size:1.02rem}
+.prose h4{font-family:var(--serif);font-size:1.35rem;color:var(--ink);margin:1.9rem 0 .6rem}
+.tick{margin:.5rem 0 1.2rem;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.tick li{display:flex;gap:.6rem;align-items:flex-start;font-size:1rem;color:var(--ink-soft)}
+.tick li svg{width:19px;height:19px;color:var(--brand);flex:none;margin-top:4px}
+.note-box{background:var(--surface-2);border-radius:14px;padding:1rem 1.2rem;font-size:.92rem;color:var(--ink-soft);margin-top:1.4rem;border:1px solid var(--line-2)}
+.note-box b{color:var(--brand)}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px);margin-top:1.6rem}
+.related-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.related-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:var(--brand)}
+.related-card b{color:var(--ink);font-size:1rem}
+.related-card span{font-size:.8rem;color:var(--ink-faint)}
+.related-card .ra{color:var(--brand);flex:none}
+.related-card .ra svg{width:20px;height:20px}
+/* team */
+.team-hero{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/6.5;margin-bottom:3rem;box-shadow:var(--shadow-md)}
+.team-hero img{width:100%;height:100%;object-fit:cover}
+.team-hero .th-cap{position:absolute;inset:auto 0 0 0;padding:2rem clamp(20px,4vw,40px);color:#fff;background:linear-gradient(to top,rgba(8,40,37,.82),transparent);font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);max-width:26ch}
+.team-lead-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,4vw,60px);align-items:center;margin-bottom:3.2rem}
+.dentist-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.dentist-portrait{aspect-ratio:4/4.2;background:linear-gradient(160deg,var(--surface-3),var(--surface-2));position:relative;display:grid;place-items:center}
+.avatar{width:58%;height:58%}
+.dentist-body{padding:1.5rem 1.7rem 1.8rem}
+.dentist-body .role{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.dentist-body h3{font-size:1.7rem;margin:.3rem 0 .1rem;color:var(--ink)}
+.cv{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-direction:column}
+.cv li{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;padding:.7rem 0;border-top:1px solid var(--line-2)}
+.cv li:first-child{border-top:0}
+.cv .yr{font-family:var(--serif);color:var(--brand);font-weight:600;font-size:.98rem;white-space:nowrap}
+.cv .ev{color:var(--ink-soft);font-size:.94rem;line-height:1.45}
+.team-row{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,26px)}
+.member{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:flex;gap:1.2rem;align-items:flex-start}
+.member .m-av{width:74px;height:74px;border-radius:50%;flex:none;background:linear-gradient(160deg,var(--surface-3),var(--surface-2));display:grid;place-items:center;overflow:hidden}
+.member .m-av svg{width:100%;height:100%}
+.member .role{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.member h4{font-size:1.2rem;margin:.15rem 0 .5rem;color:var(--ink)}
+.member p{font-size:.9rem;color:var(--ink-soft);margin:0 0 .6rem;line-height:1.5}
+.member .mquote{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:.95rem;line-height:1.4}
+/* gallery + amenities */
+.gallery3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px);margin:2.4rem 0 2.8rem}
+.gcard{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/2.3;box-shadow:var(--shadow-sm)}
+.gcard img{width:100%;height:100%;object-fit:cover}
+.gcard .gcap{position:absolute;inset:auto 0 0 0;padding:1.2rem .9rem .8rem;color:#fff;font-weight:600;font-size:.95rem;background:linear-gradient(to top,rgba(8,40,37,.8),transparent)}
+.amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px)}
+.amen{display:flex;gap:1rem;align-items:flex-start;padding:1.3rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-2);transition:transform .25s,box-shadow .25s}
+.amen:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.amen .aic{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--mint-soft);color:var(--brand)}
+.amen .aic svg{width:22px;height:22px}
+.amen h4{font-size:1.02rem;margin:0 0 .25rem;color:var(--ink)}
+.amen p{font-size:.87rem;color:var(--ink-soft);margin:0;line-height:1.45}
+/* career */
+.career{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.job-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(26px,3vw,42px);box-shadow:var(--shadow-md)}
+.job-badge{display:inline-flex;align-items:center;gap:.5em;background:var(--mint-soft);color:var(--brand);font-size:.78rem;font-weight:700;letter-spacing:.05em;padding:.4em .9em;border-radius:100px;text-transform:uppercase}
+.job-card h3{font-size:1.55rem;margin:1rem 0 .3rem;color:var(--ink)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.tag{font-size:.82rem;background:var(--surface-2);color:var(--ink-soft);padding:.4em .85em;border-radius:100px;border:1px solid var(--line-2)}
+.mini-list{list-style:none;padding:0;margin:1.2rem 0;display:flex;flex-direction:column;gap:.6rem}
+.mini-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft)}
+.mini-list svg{width:19px;height:19px;color:var(--brand);flex:none;margin-top:2px}
+/* kontakt */
+.kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,60px)}
+.info-block{margin-bottom:2rem}
+.info-block h3{font-size:1.05rem;font-family:var(--sans);font-weight:700;color:var(--ink);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.info-block h3 svg{width:20px;height:20px;color:var(--brand)}
+.hours{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1.1rem;font-size:.95rem}
+.hours li:nth-child(odd){background:var(--surface-2)}
+.hours li b{color:var(--ink);font-weight:600}.hours li span{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.notdienst{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:1rem 1.2rem;margin-top:1rem;display:flex;gap:.8rem;align-items:flex-start}
+.notdienst svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:2px}
+.notdienst b{color:var(--ink)}.notdienst small{color:var(--ink-soft);display:block;line-height:1.4}
+.contact-lines{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.9rem}
+.contact-lines li{display:flex;gap:.9rem;align-items:center}
+.contact-lines .ci{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--brand)}
+.contact-lines .ci svg{width:19px;height:19px}
+.contact-lines .ct b{display:block;color:var(--ink);font-size:1rem}.contact-lines .ct span{font-size:.85rem;color:var(--ink-faint)}
+.book-cta{background:var(--brand);color:#fff;border-radius:var(--radius-lg);padding:clamp(24px,3vw,36px);box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.book-cta.big{text-align:center;max-width:760px;margin-inline:auto}
+.book-cta.big .bc-row{justify-content:center}
+.book-cta h3{color:#fff;font-size:1.5rem;margin-bottom:.5rem}
+.book-cta p{color:rgba(255,255,255,.9);font-size:.95rem;margin:0 0 1.3rem}
+.book-cta .bc-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.contact-photo{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow-sm);margin-bottom:1.2rem}
+.contact-photo img{width:100%;height:100%;object-fit:cover}
+.map-card{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--surface)}
+.map-svg{width:100%;height:200px;display:block}
+.map-foot{padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--surface)}
+.map-foot .adr b{color:var(--ink)}.map-foot .adr span{font-size:.86rem;color:var(--ink-soft)}
+/* footer */
+footer.site{background:var(--surface-2);border-top:1px solid var(--line)}
+footer.site .wrap{padding-block:clamp(46px,6vw,72px)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:clamp(20px,3vw,44px);padding-bottom:2.2rem;border-bottom:1px solid var(--line)}
+.foot-brand .brand{margin-bottom:1rem}
+.foot-brand p{color:var(--ink-soft);font-size:.92rem;max-width:32ch}
+.foot-col h4{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:1rem;font-weight:700}
+.foot-col a,.foot-col p{display:block;color:var(--ink-soft);font-size:.93rem;margin-bottom:.6rem;transition:color .2s}
+.foot-col a:hover{color:var(--brand)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.5rem;font-size:.84rem;color:var(--ink-faint)}
+.foot-bottom a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.foot-bottom .links{display:flex;gap:1.4rem}
+.demo-banner{background:var(--surface-3);color:var(--ink-soft);text-align:center;font-size:.84rem;padding:.7rem 1rem;border-top:1px solid var(--line)}
+.demo-banner b{color:var(--ink)}
+/* dialog */
+dialog{border:none;padding:0;border-radius:var(--radius-lg);max-width:600px;width:calc(100% - 32px);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
+dialog::backdrop{background:rgba(8,32,30,.5);backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.dlg-close{position:absolute;top:1.1rem;right:1.1rem;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;z-index:3}
+.dlg-close:hover{background:var(--surface-2)}.dlg-close svg{width:18px;height:18px}
+/* booking */
+.bk-progress{display:flex;gap:.4rem;padding:1.1rem 1.9rem 0;background:var(--surface)}
+.bk-progress .step{flex:1;display:flex;flex-direction:column;gap:.4rem}
+.bk-progress .bar{height:4px;border-radius:4px;background:var(--surface-3)}
+.bk-progress .step.done .bar,.bk-progress .step.active .bar{background:var(--brand)}
+.bk-progress .lbl{font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.bk-progress .step.active .lbl{color:var(--brand)}
+.bk-head{padding:1.1rem 1.9rem .4rem;position:relative}
+.bk-head h3{font-size:1.4rem;color:var(--ink)}
+.bk-head p{font-size:.9rem;color:var(--ink-soft);margin:.2rem 0 0}
+.bk-body{padding:1.1rem 1.9rem;max-height:min(58vh,520px);overflow-y:auto}
+.bk-step{display:none}.bk-step.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bk-step.active{animation:none}}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opt{display:flex;gap:.7rem;align-items:center;text-align:left;padding:.9rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);transition:border-color .2s,background .2s,transform .15s;width:100%}
+.opt:hover{border-color:var(--brand);transform:translateY(-1px)}
+.opt.sel{border-color:var(--brand);background:var(--mint-soft)}
+.opt .oic{width:34px;height:34px;border-radius:9px;background:var(--surface-2);color:var(--brand);display:grid;place-items:center;flex:none}
+.opt.sel .oic{background:var(--brand);color:#fff}.opt .oic svg{width:18px;height:18px}
+.opt b{font-size:.92rem;color:var(--ink);font-weight:600;line-height:1.2}
+.date-scroll{display:flex;gap:.5rem;overflow-x:auto;padding:.3rem .1rem .7rem;scroll-snap-type:x mandatory}
+.date-chip{flex:none;scroll-snap-align:start;min-width:66px;padding:.7rem .3rem;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);text-align:center;transition:border-color .2s,background .2s}
+.date-chip:hover{border-color:var(--brand)}
+.date-chip.sel{border-color:var(--brand);background:var(--brand);color:#fff}
+.date-chip .dow{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;opacity:.8}
+.date-chip .dnum{font-family:var(--serif);font-size:1.3rem;line-height:1.1}.date-chip .mon{font-size:.68rem;opacity:.8}
+.slot-label{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);margin:1.1rem 0 .6rem}
+.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.slot{padding:.6rem .2rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--ink);transition:border-color .2s,background .2s}
+.slot:hover:not(:disabled){border-color:var(--brand)}
+.slot.sel{border-color:var(--brand);background:var(--brand);color:#fff}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.bk-empty{color:var(--ink-faint);font-size:.9rem;padding:.5rem 0}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+.field input,.field textarea,.field select{width:100%;padding:.75em 1em;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--mint-soft)}
+.field textarea{resize:vertical;min-height:84px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.radio-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.radio-row label{flex:1;min-width:120px;display:flex;gap:.5rem;align-items:center;padding:.7em .9em;border:1.5px solid var(--line);border-radius:11px;font-size:.9rem;color:var(--ink);cursor:pointer}
+.radio-row input{accent-color:var(--brand)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;color:var(--ink-soft);line-height:1.4;margin-top:.4rem}
+.check input{margin-top:3px;accent-color:var(--brand);width:17px;height:17px;flex:none}
+.summary{background:var(--surface-2);border-radius:14px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.summary .srow{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-top:1px solid var(--line-2);font-size:.94rem}
+.summary .srow:first-child{border-top:0}
+.summary .srow .k{color:var(--ink-faint)}.summary .srow .v{color:var(--ink);font-weight:600;text-align:right}
+.bk-foot{display:flex;justify-content:space-between;gap:.8rem;padding:1rem 1.9rem 1.5rem;border-top:1px solid var(--line);background:var(--surface)}
+.bk-note{font-size:.78rem;color:var(--ink-faint);display:flex;gap:.5rem;align-items:center;padding:0 1.9rem 1.2rem;background:var(--surface)}
+.bk-note svg{width:15px;height:15px;flex:none;color:var(--brand)}
+.bk-success{text-align:center;padding:1.5rem 1rem}
+.bk-success .bs-ic{width:70px;height:70px;border-radius:50%;background:var(--mint-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 1.2rem}
+.bk-success .bs-ic svg{width:36px;height:36px}
+.bk-success h3{font-size:1.6rem;color:var(--ink);margin-bottom:.5rem}
+.bk-success p{color:var(--ink-soft);font-size:.95rem;max-width:40ch;margin:0 auto 1.3rem}
+/* reveal */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.07s}.reveal.d2{transition-delay:.14s}.reveal.d3{transition-delay:.21s}.reveal.d4{transition-delay:.28s}
+}
+/* a11y utilities */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:10px;left:10px;z-index:200;background:var(--brand);color:#fff;padding:.7em 1.1em;border-radius:100px;font-weight:600;font-size:.9rem;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:none;outline:2.5px solid var(--ring);outline-offset:2px}
+.field fieldset{border:0;padding:0;margin:0;min-width:0}
+.field legend{font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.4rem;padding:0}
+/* responsive */
+@media (max-width:1000px){nav.primary,.header-phone{display:none}.nav-toggle{display:flex}
+  .values-grid{grid-template-columns:repeat(2,1fr);gap:28px}.svc-grid{grid-template-columns:repeat(2,1fr)}
+  .amen-grid{grid-template-columns:repeat(2,1fr)}.foot-top{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}}
+@media (max-width:600px){.header-cta .btn-primary{display:none}}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:52px}.hero-media{max-width:460px;margin:0 auto;width:100%}
+  .split,.detail-hero,.career,.kontakt-grid,.team-lead-grid{grid-template-columns:1fr;gap:40px}
+  .split.rev .split-media{order:0}
+  .split-media,.dentist-card{max-width:480px;margin:0 auto;width:100%}
+  .triptych{grid-template-columns:1fr}.tri{aspect-ratio:16/8}
+  .team-hero{aspect-ratio:16/9}.gallery3,.related-grid{grid-template-columns:1fr}
+  .gcard{aspect-ratio:16/9}}
+@media (max-width:560px){
+  body{font-size:16px}
+  .values-grid,.svc-grid,.amen-grid,.team-row,.field-row,.foot-top,.opt-grid{grid-template-columns:1fr}
+  .slot-grid{grid-template-columns:repeat(3,1fr)}
+  .member{flex-direction:column}.hero-facts{gap:1.2rem}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" id="skipLink" href="#app">Zum Inhalt springen</a>
+<header class="site" id="topbar">
+  <div class="header-inner">
+    <a class="brand" href="#/" aria-label="PrimeZahn – Startseite">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12A090"/><stop offset="1" stop-color="#0A655C"/></linearGradient></defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#bg-grad)"/>
+        <path d="M24 12.5c-4.6 0-7.6 2.7-7.6 7 0 2.7 1 5 1.9 7.6.7 2 1.3 4.6 1.9 6.3.4 1.2 2 1.2 2.4 0l1.1-4.2c.3-1.3 2.3-1.3 2.6 0l1.1 4.2c.4 1.2 2 1.2 2.4 0 .6-1.7 1.2-4.3 1.9-6.3.9-2.6 1.9-4.9 1.9-7.6 0-4.3-3-7-7.6-7Z" fill="#F4FBF9"/>
+        <path d="M17.5 18.5c1.6-1.7 3.9-2.6 6.5-2.6s4.9.9 6.5 2.6" stroke="#12A090" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="34.5" cy="14" r="2.2" fill="#EF875C"/>
+      </svg>
+      <span><b>Prime</b><i>Zahn</i></span>
+    </a>
+    <nav class="primary" aria-label="Hauptnavigation">
+      <a href="#/" data-nav="start">Start</a>
+      <a href="#/praxis" data-nav="praxis">Praxis</a>
+      <a href="#/leistungen" data-nav="leistungen">Leistungen</a>
+      <a href="#/team" data-nav="team">Team</a>
+      <a href="#/karriere" data-nav="karriere">Karriere</a>
+      <a href="#/kontakt" data-nav="kontakt">Kontakt</a>
+    </nav>
+    <div class="header-cta">
+      <a class="header-phone" href="tel:+49431781075">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        0431 · 78 10 75
+      </a>
+      <button class="btn btn-primary" data-book>Termin buchen</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#/" data-nav="start">Start</a>
+  <a href="#/praxis" data-nav="praxis">Praxis</a>
+  <a href="#/leistungen" data-nav="leistungen">Leistungen</a>
+  <a href="#/team" data-nav="team">Team</a>
+  <a href="#/karriere" data-nav="karriere">Karriere</a>
+  <a href="#/kontakt" data-nav="kontakt">Kontakt</a>
+  <button class="btn btn-primary" data-book>Termin online vereinbaren</button>
+  <div class="mob-contact"><strong style="color:var(--ink)">PrimeZahn</strong><br>Bebelplatz 12–13 · 24146 Kiel<br>Tel. 0431 · 78 10 75</div>
+</div>
+
+<main id="app">
+
+<!-- ================= START ================= -->
+<div class="page" data-route="start" hidden>
+  <section class="hero">
+    <span class="hero-blob b1" aria-hidden="true"></span><span class="hero-blob b2" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Zahnheilkunde in Kiel-Elmschenhagen</p>
+          <h1 class="reveal d1" tabindex="-1">Meine Zähne –<br><em>mein Leben lang.</em></h1>
+          <p class="lead reveal d2">Willkommen bei PrimeZahn. Moderne Zahnmedizin in heller, herzlicher Atmosphäre – mit sanfter Behandlung, ehrlicher Beratung und viel Zeit für jeden Menschen, der uns sein Lächeln anvertraut.</p>
+          <div class="hero-actions reveal d3">
+            <button class="btn btn-primary btn-lg" data-book>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+              Termin online vereinbaren
+            </button>
+            <a class="btn btn-ghost btn-lg" href="tel:+49431781075">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              Jetzt anrufen
+            </a>
+          </div>
+          <div class="hero-facts reveal d4">
+            <div class="hero-fact"><b>20+</b><span>Jahre Erfahrung</span></div>
+            <div class="hero-fact"><b>7&nbsp;Tage</b><span>Online-Terminbuchung</span></div>
+            <div class="hero-fact"><b>3</b><span>Behandlungsschwerpunkte</span></div>
+          </div>
+        </div>
+        <div class="hero-media reveal d2">
+          <div class="ph"><img src="assets/img/hero.jpg" alt="Freundliche Zahnärztin begrüßt eine Patientin in einer hellen, modernen Praxis" fetchpriority="high" decoding="async"></div>
+          <div class="ph alt"><img src="assets/img/beratung.jpg" alt="Persönliche Beratung am Behandlungsstuhl" loading="lazy" decoding="async"></div>
+          <div class="floating-card"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></span><div><b>Wohlfühl-Praxis</b><span class="stars">★★★★★</span> <span>in Kiel</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-surface" aria-labelledby="startWerte">
+    <div class="wrap">
+      <h2 class="sr-only" id="startWerte">Ihre Vorteile bei PrimeZahn</h2>
+      <div class="values-grid">
+        <div class="value reveal"><div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Moderne Zahnmedizin</h3><p>Intraoralkamera, digitale Diagnostik und schonende Verfahren auf aktuellem Stand der Technik.</p></div>
+        <div class="value reveal d1"><div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></div><h3>Sanft &amp; angstfrei</h3><p>Viel Zeit, klare Erklärungen und einfühlsame Betreuung – auch für kleine und ängstliche Patienten.</p></div>
+        <div class="value reveal d2"><div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9c0-3.3 2.7-6 6-6s6 2.7 6 6c0 4-3 6-3 11H9c0-5-3-7-3-11Z"/><path d="M9 21h6"/></svg></div><h3>Ehrliche Beratung</h3><p>Wir empfehlen nur Behandlungen, von denen wir selbst überzeugt sind – transparent und individuell.</p></div>
+        <div class="value reveal d3"><div class="vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Für die ganze Familie</h3><p>Vom ersten Milchzahn bis zum Implantat – Zahngesundheit für jedes Alter unter einem Dach.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center-head reveal" style="margin-bottom:2.4rem">
+        <p class="eyebrow">Unsere Leistungen</p>
+        <h2 class="title">Für jedes Anliegen die richtige Behandlung.</h2>
+        <p class="lead">Von der Vorsorge über den Zahnerhalt bis zu Implantaten und hochwertigem Zahnersatz.</p>
+      </div>
+      <div class="triptych reveal d1">
+        <a class="tri" href="#/leistungen"><img src="assets/img/pzr.jpg" alt="Professionelle Zahnreinigung" loading="lazy" decoding="async"><span class="cap">Prophylaxe &amp; Vorsorge</span></a>
+        <a class="tri" href="#/leistungen"><img src="assets/img/behandlung.jpg" alt="Schonende Zahnbehandlung" loading="lazy" decoding="async"><span class="cap">Zahnerhalt</span></a>
+        <a class="tri" href="#/leistungen"><img src="assets/img/laecheln.jpg" alt="Strahlendes, gesundes Lächeln" loading="lazy" decoding="async"><span class="cap">Zahnersatz &amp; Ästhetik</span></a>
+      </div>
+      <div style="text-align:center;margin-top:2.2rem" class="reveal d2"><a class="btn btn-ghost" href="#/leistungen">Alle Leistungen ansehen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="qmark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="reveal">Wer den Tag mit einem <em>Lächeln</em> beginnt, hat ihn bereits gewonnen.</blockquote>
+      <p class="qby reveal d1">Unser Anspruch bei <b>PrimeZahn</b></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-media reveal">
+          <div class="ph main"><img src="assets/img/praxisraum.jpg" alt="Moderner, heller Behandlungsraum" loading="lazy" decoding="async"></div>
+          <div class="ph inset"><img src="assets/img/pzr.jpg" alt="Schonende Behandlung" loading="lazy" decoding="async"></div>
+          <div class="mini-badge"><b>April 2013</b><span>Moderne Räume am Bebelplatz</span></div>
+        </div>
+        <div class="reveal d1">
+          <p class="eyebrow">Ihre Praxis in Kiel</p>
+          <h2 class="title">Eine Praxis, die sich Zeit nimmt.</h2>
+          <p class="lead">Bei PrimeZahn stehen Ihre Gesundheit und Ihr Wohlbefinden an erster Stelle. In hellen, großzügigen Räumen machen wir Ihren Besuch so angenehm wie möglich – mit moderner Technik und viel persönlicher Zuwendung.</p>
+          <div style="margin-top:1.6rem"><a class="btn btn-primary" href="#/praxis">Praxis kennenlernen</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><div class="book-cta big reveal">
+      <h3>Ihr Termin – bequem online gebucht</h3>
+      <p>In wenigen Klicks zum Wunschtermin, rund um die Uhr und ganz ohne Wartezeit in der Telefonschleife.</p>
+      <div class="bc-row">
+        <button class="btn btn-light" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Termin online vereinbaren</button>
+        <a class="btn btn-light" href="tel:+49431781075"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg> 0431 · 78 10 75</a>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ================= PRAXIS ================= -->
+<div class="page" data-route="praxis" hidden>
+  <header class="page-header">
+    <svg class="deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 200a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/><path d="M1010 120a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/></svg>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><span>Praxis</span></nav>
+      <h1 tabindex="-1">Die Praxis</h1>
+      <p class="lead">Lernen Sie PrimeZahn kennen – unsere Philosophie, unsere Räume und den Service, der Ihren Besuch angenehm macht.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-media reveal">
+          <div class="ph main"><img src="assets/img/praxisraum.jpg" alt="Moderner, heller Behandlungsraum der Praxis PrimeZahn" loading="lazy" decoding="async"></div>
+          <div class="ph inset"><img src="assets/img/beratung.jpg" alt="Beratung auf Augenhöhe" loading="lazy" decoding="async"></div>
+          <div class="mini-badge"><b>120×</b><span>Vergrößerung mit der Intraoralkamera</span></div>
+        </div>
+        <div class="reveal d1">
+          <p class="eyebrow">Ihr Besuch bei uns</p>
+          <h2 class="title">Gut beraten, gut behandelt.</h2>
+          <p class="lead">In hellen, großzügigen Räumen möchten wir Ihnen den Besuch so angenehm wie möglich machen – und Sie so beraten und behandeln, dass Sie sich rundum gut aufgehoben fühlen.</p>
+          <ul class="feature-list">
+            <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7Z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><div><b>Sie sehen, was wir sehen</b><span>Mit der Intraoralkamera machen wir Befunde direkt auf dem Monitor sichtbar – für Behandlungen auf Augenhöhe.</span></div></li>
+            <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><div><b>Recall-System</b><span>Auf Wunsch erinnern wir Sie per SMS, E-Mail oder Post rechtzeitig an Ihre Vorsorgetermine.</span></div></li>
+            <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Ein offenes Ohr</b><span>Für Ihre Fragen, Wünsche und Sorgen nehmen wir uns Zeit – bringen Sie einfach Versichertenkarte und Bonusheft mit.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="qmark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="reveal"><em>Zahnerhalt</em> statt Zahnersatz – wir denken Mundhöhle, Zähne und Kiefer als Gesamtkomplex.</blockquote>
+      <p class="qby reveal d1">Unser Leitgedanke</p>
+    </div>
+  </section>
+
+  <section class="section band-surface">
+    <div class="wrap">
+      <div class="center-head reveal" style="margin-bottom:.5rem">
+        <p class="eyebrow">Ausstattung &amp; Service</p>
+        <h2 class="title">Kleine Dinge, die den Unterschied machen.</h2>
+      </div>
+      <div class="gallery3 reveal d1">
+        <div class="gcard"><img src="assets/img/empfang.jpg" alt="Freundlicher Empfangsbereich" loading="lazy" decoding="async"><span class="gcap">Herzlicher Empfang</span></div>
+        <div class="gcard"><img src="assets/img/wartebereich.jpg" alt="Heller, komfortabler Wartebereich" loading="lazy" decoding="async"><span class="gcap">Gemütlicher Wartebereich</span></div>
+        <div class="gcard"><img src="assets/img/kinder.jpg" alt="Freundliche Kinderzahnheilkunde" loading="lazy" decoding="async"><span class="gcap">Spielzimmer für die Kleinen</span></div>
+      </div>
+      <div class="amen-grid">
+        <div class="amen reveal"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><div><h4>Spielzimmer</h4><p>Ein eigener Spielbereich neben dem Wartezimmer macht den Besuch für die Kleinen leichter.</p></div></div>
+        <div class="amen reveal d1"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="19" r="2"/><path d="M9 19h6M5 6h2l2 8h7l2-6H8"/><circle cx="17" cy="8" r="4"/></svg></span><div><h4>Kinderwagen-Parkplatz</h4><p>Kinderwagen und Buggys parken bequem unten im Treppenhaus.</p></div></div>
+        <div class="amen reveal d2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l6-4 6 4M4 21h16M9 21v-6h4v6M16 12l4-2v11"/></svg></span><div><h4>Treppenlift</h4><p>Ein Lifta-Treppenlift bringt auch mobilitätseingeschränkte Patienten sicher in die Praxis.</p></div></div>
+        <div class="amen reveal"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M7 7V5h10v2M6 12h.01M18 12h.01"/></svg></span><div><h4>Kostenlose Parkplätze</h4><p>Direkt vor und neben dem Gebäude – die Praxis liegt gut erreichbar über der Rossmann-Filiale.</p></div></div>
+        <div class="amen reveal d1"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><h4>Recall-System</h4><p>Erinnerung an Vorsorgetermine per SMS, E-Mail oder Post – ganz wie Sie möchten.</p></div></div>
+        <div class="amen reveal d2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 6 5 6 9c0 3 1 5 2 8 .5 1.6 1 3 1.4 4 .3.8 1.5.8 1.8 0l1-4c.2-1 1.4-1 1.6 0l1 4c.3.8 1.5.8 1.8 0 .4-1 .9-2.4 1.4-4 1-3 2-5 2-8 0-4-2-7-6-7Z"/></svg></span><div><h4>Prothesenreinigung</h4><p>Einmal jährlich befreien wir Ihren Zahnersatz professionell von hartnäckigen Ablagerungen.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LEISTUNGEN (Übersicht) ================= -->
+<div class="page" data-route="leistungen" hidden>
+  <header class="page-header">
+    <svg class="deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 200a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/><path d="M1010 120a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/></svg>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><span>Leistungen</span></nav>
+      <h1 tabindex="-1">Unsere Leistungen</h1>
+      <p class="lead">Das gesamte Spektrum moderner Zahnheilkunde – tippen Sie auf eine Leistung für alle Details.</p>
+    </div>
+  </header>
+  <section class="section"><div class="wrap" id="leistungenGroups"></div></section>
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="book-cta big reveal">
+    <h3>Noch unsicher, welche Behandlung die richtige ist?</h3>
+    <p>Vereinbaren Sie einen unverbindlichen Beratungstermin – wir nehmen uns Zeit für Sie.</p>
+    <div class="bc-row"><button class="btn btn-light" data-book="erstberatung">Beratungstermin buchen</button></div>
+  </div></div></section>
+</div>
+
+<!-- ================= LEISTUNG DETAIL (populated) ================= -->
+<div class="page" data-route="leistung" hidden>
+  <header class="page-header">
+    <svg class="deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 200a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/><path d="M1010 120a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/></svg>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><a href="#/leistungen">Leistungen</a><span class="sep" aria-hidden="true">›</span><span id="ldCrumb" aria-current="page"></span></nav>
+      <h1 tabindex="-1" id="ldTitle"></h1>
+      <p class="lead" id="ldLead"></p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="detail-hero" style="margin-bottom:clamp(32px,5vw,60px)">
+        <div class="ph reveal"><img id="ldImg" src="" alt="" loading="lazy" decoding="async"></div>
+        <div class="reveal d1">
+          <div class="detail-ic" id="ldIcon"></div>
+          <div class="prose" id="ldBody"></div>
+        </div>
+      </div>
+      <h3 style="font-size:1.3rem;color:var(--ink);margin-bottom:.3rem">Weitere Leistungen</h3>
+      <div class="related-grid" id="ldRelated"></div>
+      <div class="book-cta big reveal" style="margin-top:clamp(32px,5vw,56px)">
+        <h3 id="ldCtaTitle">Termin vereinbaren</h3>
+        <p>Buchen Sie bequem online oder rufen Sie uns an – wir beraten Sie gern.</p>
+        <div class="bc-row"><button class="btn btn-light" id="ldBook">Termin online vereinbaren</button><a class="btn btn-light" href="tel:+49431781075">0431 · 78 10 75</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TEAM ================= -->
+<div class="page" data-route="team" hidden>
+  <header class="page-header">
+    <svg class="deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 200a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/><path d="M1010 120a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/></svg>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><span>Team</span></nav>
+      <h1 tabindex="-1">Vertraute Gesichter</h1>
+      <p class="lead">Ein eingespieltes Team, das mit Herz, Erfahrung und ständiger Fortbildung für Sie da ist.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="team-hero reveal"><img src="assets/img/team.jpg" alt="Das freundliche Team von PrimeZahn heißt Sie willkommen" loading="lazy" decoding="async"><div class="th-cap">Herzlich willkommen – wir freuen uns auf Sie.</div></div>
+      <div class="team-lead-grid">
+        <div class="dentist-card reveal">
+          <div class="dentist-portrait"><svg class="avatar" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--surface)"/><circle cx="60" cy="46" r="20" fill="var(--mint-soft)"/><path d="M26 100c0-19 15-30 34-30s34 11 34 30" fill="var(--mint-soft)"/><text x="60" y="58" font-family="Georgia,serif" font-size="30" font-weight="600" fill="var(--brand)" text-anchor="middle" dominant-baseline="middle">HM</text></svg></div>
+          <div class="dentist-body"><span class="role">Zahnärztin · Inhaberin</span><h3>Heide Müller-Riecken</h3><p style="color:var(--ink-soft);font-size:.93rem;margin:.4rem 0 0">Ausgebildete Zahntechnikerin und Zahnärztin – eine seltene Kombination, die höchste Ansprüche an Funktion und Ästhetik ermöglicht.</p></div>
+        </div>
+        <div class="reveal d1">
+          <h2 class="title" style="font-size:1.8rem">Ein Werdegang mit Handschrift</h2>
+          <ul class="cv">
+            <li><span class="yr">bis 1994</span><span class="ev">Ausbildung zur Zahntechnikerin – 1994 Kammersiegerin in Niedersachsen.</span></li>
+            <li><span class="yr">1994–99</span><span class="ev">Studium der Zahnmedizin an der Christian-Albrechts-Universität zu Kiel, Staatsexamen 1999.</span></li>
+            <li><span class="yr">Auszeichnung</span><span class="ev">1. Platz beim DGZMK-BZÄK-DENTSPLY-Förderpreis für die Doktorarbeit in der Mund-, Kiefer- und Gesichtschirurgie.</span></li>
+            <li><span class="yr">seit 2003</span><span class="ev">Eigene Praxis in Kiel-Elmschenhagen – seit April 2013 in modernen Räumen am Bebelplatz.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="team-row">
+        <div class="member reveal"><div class="m-av"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="37" fill="var(--surface)"/><circle cx="37" cy="29" r="13" fill="var(--mint-soft)"/><path d="M14 63c0-12 10-19 23-19s23 7 23 19" fill="var(--mint-soft)"/><text x="37" y="35" font-family="Georgia,serif" font-size="18" font-weight="600" fill="var(--brand)" text-anchor="middle" dominant-baseline="middle">BA</text></svg></div><div><span class="role">Praxismanagerin</span><h4>Britta Arnoldi</h4><p>Seit 2003 im Team und mit über drei Jahrzehnten Erfahrung das organisatorische Herz der Praxis – von Empfang über Heil- und Kostenpläne bis zur sanften Prophylaxe.</p><p class="mquote">„Wer den Tag mit einem Lächeln beginnt, hat ihn bereits gewonnen.“</p></div></div>
+        <div class="member reveal d1"><div class="m-av"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="37" fill="var(--surface)"/><circle cx="37" cy="29" r="13" fill="var(--mint-soft)"/><path d="M14 63c0-12 10-19 23-19s23 7 23 19" fill="var(--mint-soft)"/><text x="37" y="35" font-family="Georgia,serif" font-size="18" font-weight="600" fill="var(--brand)" text-anchor="middle" dominant-baseline="middle">SM</text></svg></div><div><span class="role">Zahnmedizinische Fachangestellte</span><h4>Stefanie Mohr</h4><p>Seit November 2015 dabei, spezialisiert auf Prophylaxe für Kinder und Erwachsene sowie mit fundierter Laborerfahrung bei Schienen und Prothesen.</p><p class="mquote">„Lebensqualität erreichen – durch gesunde und gepflegte Zähne.“</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= KARRIERE ================= -->
+<div class="page" data-route="karriere" hidden>
+  <header class="page-header">
+    <svg class="deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 200a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/><path d="M1010 120a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/></svg>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><span>Karriere</span></nav>
+      <h1 tabindex="-1">Karriere bei PrimeZahn</h1>
+      <p class="lead">Werden Sie Teil unseres Teams – moderne Zahnmedizin, ein nettes Team und ein sicherer Arbeitsplatz.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="career">
+        <div class="reveal">
+          <div class="ph" style="aspect-ratio:4/3;box-shadow:var(--shadow-lg)"><img src="assets/img/empfang.jpg" alt="Arbeitsplatz in der Praxis PrimeZahn" loading="lazy" decoding="async"></div>
+          <p class="lead" style="margin-top:1.6rem">Wir bieten moderne Zahnmedizin, ein nettes Team, regelmäßige Fortbildung und einen langfristig sicheren Arbeitsplatz. Auch Initiativbewerbungen sind jederzeit willkommen.</p>
+          <div style="margin-top:1.4rem"><a class="btn btn-primary" href="mailto:praxis@primezahn.de?subject=Bewerbung%20bei%20PrimeZahn">Jetzt bewerben</a></div>
+        </div>
+        <div class="job-card reveal d1">
+          <span class="job-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Offene Stelle · Vollzeit</span>
+          <h3>Zahnmedizinische/r Fachangestellte/r (m/w/d)</h3>
+          <p style="color:var(--ink-soft);font-size:.95rem;margin:.4rem 0 0">Zur Verstärkung suchen wir eine engagierte ZFA für Stuhlassistenz, Röntgen, Hygiene und Patientenbetreuung.</p>
+          <div class="tag-row"><span class="tag">Teamfähigkeit</span><span class="tag">Engagement</span><span class="tag">Aufgeschlossenheit</span><span class="tag">Flexibilität</span></div>
+          <ul class="mini-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ein nettes, eingespieltes Team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Moderne Zahnmedizin &amp; Technik</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Regelmäßige Fortbildung</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Langfristig sicherer Arbeitsplatz</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= KONTAKT ================= -->
+<div class="page" data-route="kontakt" hidden>
+  <header class="page-header">
+    <svg class="deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 200a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/><path d="M1010 120a260 260 0 0 0 480 0" stroke="currentColor" stroke-width="6" opacity=".12" fill="none"/></svg>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><span>Kontakt</span></nav>
+      <h1 tabindex="-1">Kontakt &amp; Anfahrt</h1>
+      <p class="lead">Buchen Sie Ihren Termin online oder rufen Sie uns an. Nach Absprache sind Termine auch außerhalb der Sprechzeiten möglich.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="kontakt-grid">
+        <div class="reveal">
+          <div class="book-cta" style="margin-bottom:1.6rem">
+            <h3>Termin online vereinbaren</h3>
+            <p>In wenigen Klicks zum Wunschtermin – rund um die Uhr.</p>
+            <div class="bc-row"><button class="btn btn-light" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Online buchen</button><a class="btn btn-light" href="tel:+49431781075">0431 · 78 10 75</a></div>
+          </div>
+          <div class="info-block">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sprechzeiten</h3>
+            <ul class="hours">
+              <li><b>Montag</b><span>09:00–12:00 · 14:00–18:00</span></li>
+              <li><b>Dienstag</b><span>09:00–12:00 · 14:00–18:00</span></li>
+              <li><b>Mittwoch</b><span>09:00–12:00</span></li>
+              <li><b>Donnerstag</b><span>09:00–12:00</span></li>
+              <li><b>Freitag</b><span>09:00–12:00</span></li>
+            </ul>
+            <div class="notdienst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg><div><b>Zahnärztlicher Notdienst Kiel:</b> 0431 · 1 81 86<small>Sa · So · Feiertag: 10:00–12:00 und 17:00–18:00 Uhr</small></div></div>
+          </div>
+        </div>
+        <div class="reveal d1">
+          <div class="contact-photo"><img src="assets/img/anfahrt.jpg" alt="Eingang der Praxis PrimeZahn am Bebelplatz in Kiel" loading="lazy" decoding="async"></div>
+          <div class="info-block">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg> So erreichen Sie uns</h3>
+            <ul class="contact-lines">
+              <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="ct"><b>Bebelplatz 12–13</b><span>24146 Kiel-Elmschenhagen</span></div></li>
+              <li><a href="tel:+49431781075" class="ci" aria-label="Praxis anrufen: 0431 78 10 75"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></a><div class="ct"><b>0431 · 78 10 75</b><span>Telefon</span></div></li>
+              <li><a href="mailto:praxis@primezahn.de" class="ci" aria-label="E-Mail schreiben an praxis@primezahn.de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a><div class="ct"><b>praxis@primezahn.de</b><span>E-Mail</span></div></li>
+            </ul>
+          </div>
+          <div class="map-card">
+            <svg class="map-svg" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice" aria-label="Stilisierte Karte der Praxislage am Bebelplatz">
+              <rect width="600" height="200" fill="var(--surface-2)"/>
+              <g stroke="var(--line)" stroke-width="10" fill="none" opacity=".8"><path d="M-20 62h640M-20 150h640M120 -20v240M420 -20v240"/></g>
+              <g stroke="var(--brand)" stroke-width="6" fill="none" opacity=".45"><path d="M120 150 300 105l120 45"/></g>
+              <rect x="60" y="80" width="90" height="50" rx="4" fill="var(--surface-3)"/><rect x="450" y="18" width="90" height="36" rx="4" fill="var(--surface-3)"/>
+              <g transform="translate(300 86)"><path d="M0 40C0 40 18 20 18 7A18 18 0 1 0 -18 7C-18 20 0 40 0 40Z" fill="var(--brand)"/><circle cx="0" cy="7" r="6.5" fill="#fff"/></g>
+            </svg>
+            <div class="map-foot"><div class="adr"><b>PrimeZahn</b><br><span>Bebelplatz 12–13 · 24146 Kiel</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bebelplatz+12-13+24146+Kiel" target="_blank" rel="noopener">Route planen</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LEGAL (populated) ================= -->
+<div class="page" data-route="legal" hidden>
+  <header class="page-header">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen"><a href="#/">Start</a><span class="sep" aria-hidden="true">›</span><span id="lgCrumb" aria-current="page"></span></nav>
+      <h1 tabindex="-1" id="lgTitle"></h1>
+    </div>
+  </header>
+  <section class="section"><div class="wrap"><div class="prose reveal" id="lgBody"></div></div></section>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#0E8A7E"/><path d="M24 12.5c-4.6 0-7.6 2.7-7.6 7 0 2.7 1 5 1.9 7.6.7 2 1.3 4.6 1.9 6.3.4 1.2 2 1.2 2.4 0l1.1-4.2c.3-1.3 2.3-1.3 2.6 0l1.1 4.2c.4 1.2 2 1.2 2.4 0 .6-1.7 1.2-4.3 1.9-6.3.9-2.6 1.9-4.9 1.9-7.6 0-4.3-3-7-7.6-7Z" fill="#F4FBF9"/><path d="M17.5 18.5c1.6-1.7 3.9-2.6 6.5-2.6s4.9.9 6.5 2.6" stroke="#7FE0CE" stroke-width="2.1" stroke-linecap="round"/><circle cx="34.5" cy="14" r="2.2" fill="#EF875C"/></svg><span><b>Prime</b><i>Zahn</i></span></div>
+        <p>Moderne Zahnheilkunde in Kiel-Elmschenhagen. Meine Zähne – mein Leben lang.</p>
+      </div>
+      <div class="foot-col"><h4>Praxis</h4><a href="#/praxis">Die Praxis</a><a href="#/team">Team</a><a href="#/karriere">Karriere</a><a href="#/kontakt">Kontakt</a></div>
+      <div class="foot-col"><h4>Leistungen</h4><a href="#/leistung/pzr">Prophylaxe</a><a href="#/leistung/aesthetik">Zahnästhetik</a><a href="#/leistung/implantologie">Implantate</a><a href="#/leistungen">Alle Leistungen</a></div>
+      <div class="foot-col"><h4>Kontakt</h4><p>Bebelplatz 12–13<br>24146 Kiel</p><a href="tel:+49431781075">0431 · 78 10 75</a><a href="mailto:praxis@primezahn.de">praxis@primezahn.de</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> PrimeZahn GbR · Alle Rechte vorbehalten</span>
+      <div class="links"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></div>
+    </div>
+  </div>
+  <div class="demo-banner"><b>Design-Demo:</b> unverbindlicher Entwurf für PrimeZahn · Fotos sind Platzhalter (Stock), Inhalte teilweise übernommen und noch abzustimmen.</div>
+</footer>
+
+<!-- ================= BOOKING DIALOG ================= -->
+<dialog id="bookingDialog" aria-labelledby="bkTitle">
+  <button class="dlg-close" id="bkClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div id="bkWizard">
+    <div class="bk-progress" id="bkProgress">
+      <div class="step" data-s="1"><span class="bar"></span><span class="lbl">Behandlung</span></div>
+      <div class="step" data-s="2"><span class="bar"></span><span class="lbl">Termin</span></div>
+      <div class="step" data-s="3"><span class="bar"></span><span class="lbl">Daten</span></div>
+      <div class="step" data-s="4"><span class="bar"></span><span class="lbl">Bestätigung</span></div>
+    </div>
+    <div class="bk-head"><h3 id="bkTitle">Termin online vereinbaren</h3><p id="bkSub">Wählen Sie den Grund Ihres Besuchs.</p></div>
+    <div class="bk-body">
+      <div class="bk-step active" data-step="1"><div class="opt-grid" id="bkServices"></div></div>
+      <div class="bk-step" data-step="2">
+        <p style="font-size:.85rem;color:var(--ink-faint);margin:0 0 .6rem">Verfügbare Tage</p>
+        <div class="date-scroll" id="bkDates"></div>
+        <div id="bkSlotWrap"><div class="bk-empty">Bitte wählen Sie zuerst einen Tag.</div></div>
+      </div>
+      <div class="bk-step" data-step="3">
+        <div class="field-row"><div class="field"><label for="bkFirst">Vorname</label><input id="bkFirst" type="text" autocomplete="given-name" required></div><div class="field"><label for="bkLast">Nachname</label><input id="bkLast" type="text" autocomplete="family-name" required></div></div>
+        <div class="field-row"><div class="field"><label for="bkEmail">E-Mail</label><input id="bkEmail" type="email" autocomplete="email" required></div><div class="field"><label for="bkPhone">Telefon</label><input id="bkPhone" type="tel" autocomplete="tel" required></div></div>
+        <div class="field"><fieldset><legend>Versicherung</legend><div class="radio-row"><label><input type="radio" name="bkIns" value="Gesetzlich" checked> Gesetzlich</label><label><input type="radio" name="bkIns" value="Privat"> Privat</label><label><input type="radio" name="bkIns" value="Selbstzahler"> Selbstzahler</label></div></fieldset></div>
+        <div class="field"><label for="bkMsg">Nachricht (optional)</label><textarea id="bkMsg" placeholder="Gibt es etwas, das wir vorab wissen sollten?"></textarea></div>
+        <label class="check"><input type="checkbox" id="bkConsent" required> Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Terminanfrage verarbeitet werden (Datenschutz).</label>
+      </div>
+      <div class="bk-step" data-step="4"><div class="summary" id="bkSummary"></div><p style="font-size:.88rem;color:var(--ink-soft);margin:0">Mit dem Absenden stellen Sie eine unverbindliche Terminanfrage. Wir bestätigen Ihren Wunschtermin zeitnah per E-Mail oder Telefon.</p></div>
+    </div>
+    <div class="bk-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Design-Demo – es wird noch kein echter Termin reserviert oder gespeichert.</div>
+    <div class="bk-foot"><button class="btn btn-ghost" id="bkBack" style="visibility:hidden">Zurück</button><button class="btn btn-primary" id="bkNext" disabled>Weiter</button></div>
+  </div>
+  <div id="bkDone" hidden>
+    <div class="bk-success">
+      <div class="bs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Terminanfrage gesendet!</h3>
+      <p id="bkDoneText"></p>
+      <div class="summary" id="bkDoneSummary" style="text-align:left;max-width:360px;margin:0 auto 1.4rem"></div>
+      <button class="btn btn-primary" id="bkFinish">Schließen</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var doc=document;
+  function esc(s){ return String(s).replace(/[<>&"]/g,function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); }
+  var y=doc.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+  /* header scroll */
+  var header=doc.querySelector('header.site');
+  var onScroll=function(){ header.classList.toggle('scrolled', window.scrollY>12); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* mobile nav */
+  var toggle=doc.getElementById('navToggle'), mnav=doc.getElementById('mobileNav');
+  var appEl=doc.getElementById('app'), footEl=doc.querySelector('footer.site');
+  var setNav=function(open){
+    mnav.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
+    doc.body.style.overflow=open?'hidden':'';
+    if(appEl){ open?appEl.setAttribute('inert',''):appEl.removeAttribute('inert'); }
+    if(footEl){ open?footEl.setAttribute('inert',''):footEl.removeAttribute('inert'); }
+    if(open){ var f=mnav.querySelector('a,button'); if(f) f.focus(); }
+  };
+  toggle.addEventListener('click', function(){ setNav(!mnav.classList.contains('open')); });
+  doc.addEventListener('keydown', function(e){ if(e.key==='Escape' && mnav.classList.contains('open')){ setNav(false); toggle.focus(); } });
+  var skip=doc.getElementById('skipLink');
+  if(skip) skip.addEventListener('click', function(e){ e.preventDefault(); var pg=doc.querySelector('.page:not([hidden]) h1, .page:not([hidden]) [tabindex="-1"]'); if(pg){ try{pg.focus();}catch(err){pg.focus();} } });
+
+  /* ---------- data ---------- */
+  var check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ICON={
+    pzr:'<path d="M12 2C8 2 6 5 6 9c0 3 1 5 2 8 .5 1.6 1 3 1.4 4 .3.8 1.5.8 1.8 0l1-4c.2-1 1.4-1 1.6 0l1 4c.3.8 1.5.8 1.8 0 .4-1 .9-2.4 1.4-4 1-3 2-5 2-8 0-4-2-7-6-7Z"/><path d="M9 6c1-1 4-1 5 0"/>',
+    paro:'<path d="M3 15c2-6 5-9 9-9s7 3 9 9"/><path d="M7 15c0 3 2 5 5 5s5-2 5-5"/><path d="M12 6V3"/>',
+    kinder:'<circle cx="12" cy="8" r="5"/><path d="M9 8h.01M15 8h.01M9.5 11a3 3 0 0 0 5 0"/><path d="M12 13v8M8 21h8"/>',
+    behandlung:'<path d="M11 3 8 6l2 2M14 6l3-3M9.5 7.5 4 13a2.8 2.8 0 0 0 4 4l5.5-5.5"/><path d="m14.5 12.5 5 5a2.8 2.8 0 0 0 0-4l-1-1"/>',
+    fuellung:'<path d="M12 2c-4 0-6 3-6 7 0 3 1 5 2 8 .5 1.6 1 3 1.4 4 .3.8 1.5.8 1.8 0l1-4c.2-1 1.4-1 1.6 0l1 4c.3.8 1.5.8 1.8 0 .4-1 .9-2.4 1.4-4 1-3 2-5 2-8 0-4-2-7-6-7Z"/><path d="M12 8v6M9 11h6"/>',
+    wurzel:'<path d="M12 2c-3.5 0-5 2.5-5 6 0 2.5.8 4 1.4 6M17 8c0 2.5-.8 4-1.4 6"/><path d="M10 12c0 4-1 6-1 9M14 12c0 4 1 6 1 9"/>',
+    aesthetik:'<path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.8L12 16.6 6.4 20.6l2.1-6.8L3 9.8h6.8z"/>',
+    prothetik:'<path d="M5 8c0-2 1.5-3 3-3s2.5 1 4 1 2.5-1 4-1 3 1 3 3c0 4-1.5 6-2.5 9-.5 1.4-1 2.6-1.3 3.4-.3.8-1.4.8-1.7 0L14 12M9 8v0"/>',
+    implantologie:'<path d="M12 2c-2.5 0-4 1.8-4 4.5 0 1.6.8 2.8 1.5 4M12 2c2.5 0 4 1.8 4 4.5 0 1.6-.8 2.8-1.5 4"/><path d="M10 11h4M10.5 14h3M11 17h2M11.5 20h1"/>'
+  };
+  function ic(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICON[k]||ICON.behandlung)+'</svg>'; }
+
+  var GROUPS=[
+    {label:'Prophylaxe & Vorsorge', num:'01', items:['pzr','paro','kinder']},
+    {label:'Zahnerhalt', num:'02', items:['behandlung','fuellung','wurzel','aesthetik']},
+    {label:'Zahnersatz & Implantate', num:'03', items:['prothetik','implantologie']}
+  ];
+  var SERVICES={
+    pzr:{t:'Professionelle Zahnreinigung',teaser:'Gründliche, schonende Reinigung dort, wo Zahnbürste und Zahnseide nicht hinkommen – für langfristige Mundgesundheit.',lead:'Vorbeugen ist besser als heilen – die Basis für gesunde Zähne ein Leben lang.',img:'pzr',book:'pzr',body:'<p>Die häusliche Zahnpflege ist die Basis dauerhafter Mundgesundheit. Doch selbst bei gründlichem Putzen bleiben an schwer erreichbaren Stellen Beläge zurück – genau dort, wo bei Erwachsenen besonders häufig Karies entsteht. Die professionelle Zahnreinigung (PZR) entfernt diese Beläge besonders wirkungsvoll und schonend.</p><h4>So läuft eine PZR ab</h4><ul class="tick"><li>'+check+'Individuelle Befundung Ihrer Zähne und des Zahnfleischs</li><li>'+check+'Entfernung von Belägen und Zahnstein mit Ultraschall, Handinstrumenten und Pulverstrahl</li><li>'+check+'Politur aller Zahnflächen</li><li>'+check+'Abschließende Fluoridierung zum Schutz des Zahnschmelzes</li></ul><p>Je nach individueller Situation empfehlen wir die PZR alle 3 bis 12 Monate.</p><div class="note-box"><b>Gut zu wissen:</b> Die Entfernung von Zahnstein übernehmen die gesetzlichen Krankenkassen einmal pro Kalenderjahr.</div>'},
+    paro:{t:'Parodontologie',teaser:'Behandlung von Zahnfleischentzündungen mit dem sanften Vector-Paro-System – bevor der Zahnhalt Schaden nimmt.',lead:'Wenn das Zahnfleisch Probleme macht – frühzeitig erkennen und schonend behandeln.',img:'beratung',book:'kontrolle',body:'<p>Vier von fünf Erwachsenen leiden zumindest zeitweise unter Zahnfleischbluten und -schwellungen – frühe Anzeichen einer Parodontitis. Unbehandelt kann sich die Entzündung auf den gesamten Zahnhalteapparat ausbreiten und bis zum Zahnverlust führen.</p><h4>Risikofaktoren</h4><ul class="tick"><li>'+check+'Immunschwäche durch Stress</li><li>'+check+'Schlecht eingestellter Diabetes</li><li>'+check+'Rauchen und Zähneknirschen</li><li>'+check+'Genetische Veranlagung</li></ul><h4>Unsere Behandlung</h4><p>Wir beseitigen Entzündung und bakterielle Ursachen – mit dem <b>Vector-Paro-Ultraschallsystem</b> zur sanften, aber gründlichen Reinigung von Zahnfleischtaschen und Wurzeloberflächen.</p><div class="note-box"><b>Wichtig:</b> Ab dem 40. Lebensjahr gehen mehr Zähne durch Parodontose verloren als durch Karies.</div>'},
+    kinder:{t:'Kinderzahnheilkunde',teaser:'Zahnputzschule, Fissurenversiegelung und ganz viel Geduld – damit der Zahnarztbesuch für Kinder selbstverständlich wird.',lead:'Ganz ohne Angst zum Zahnarzt – mit viel Zeit, Geduld und einem eigenen Spielzimmer.',img:'kinder',book:'kinder',body:'<p>Wir möchten, dass Kinder den Zahnarztbesuch als etwas ganz Natürliches erleben – völlig ohne Furcht. Dafür nehmen wir uns Zeit, erklären jeden Schritt und haben ein eigenes Spielzimmer sowie einen separaten Behandlungsraum für unsere kleinen Patienten.</p><h4>Was wir anbieten</h4><ul class="tick"><li>'+check+'Zahnputzschule: Ernährung, Bakterien und richtige Putztechnik</li><li>'+check+'Fluoridierung zur Härtung der Zähne</li><li>'+check+'Fissurenversiegelung – völlig schmerzfrei</li><li>'+check+'Behandlung von Milchzahnkaries</li></ul><div class="note-box"><b>Gut zu wissen:</b> Die Vorsorgeleistungen für Kinder werden bis zum 18. Lebensjahr von den Krankenkassen übernommen.</div>'},
+    behandlung:{t:'Zahnbehandlung',teaser:'Vorsorge, Früherkennung und Therapie – Mundhöhle, Zähne und Kiefer als Gesamtkomplex gedacht.',lead:'Zahnerhalt statt Zahnersatz – Ihre Zähne im Mittelpunkt.',img:'behandlung',book:'kontrolle',body:'<p>Zahnbehandlung umfasst Vorsorge und Prophylaxe, Früherkennung und Therapie von Zahn-, Mund- und Kiefererkrankungen. Wir betrachten Mundhöhle, Zähne und Kieferknochen dabei als Gesamtkomplex – und stellen Ihr Anliegen in den Mittelpunkt.</p><h4>Drei Säulen gesunder Zähne</h4><ul class="tick"><li>'+check+'Richtige häusliche Mundhygiene</li><li>'+check+'Regelmäßige professionelle Zahnreinigung</li><li>'+check+'Jährliche Kontrolle zur Früherkennung</li></ul><div class="note-box"><b>Moderne Diagnostik:</b> Mit der Intraoralkamera VistaCam iX dokumentieren wir Befunde bis zu 120-fach vergrößert.</div>'},
+    fuellung:{t:'Füllungstherapie',teaser:'Ästhetische, zahnfarbene Kunststoff-Füllungen und hochwertige Keramik-Inlays – meist völlig schmerzfrei.',lead:'Geschädigte Zähne funktionell und ästhetisch wiederherstellen.',img:'laecheln',book:'kontrolle',body:'<p>Bei der Füllungstherapie stellen wir durch Karies oder Verletzung geschädigte Zähne funktionell und ästhetisch wieder her. Dank moderner Anästhesie ist das Entfernen der Karies meist völlig schmerzfrei.</p><h4>Kunststoff-Füllungen (Komposit)</h4><p>Zahnfarben und daher besonders im Frontzahnbereich ästhetisch. Die Füllung wird in Schichten aufgebaut, mit Speziallicht ausgehärtet und meist in einer Sitzung fertiggestellt.</p><h4>Keramik-Inlays</h4><p>Noch haltbarer, farblich perfekt angepasst und durch ihre Lichtdurchlässigkeit kaum vom natürlichen Zahn zu unterscheiden.</p>'},
+    wurzel:{t:'Wurzelkanalbehandlung',teaser:'Endodontie mit elektronischer Längenmessung – um den eigenen Zahn zu erhalten.',lead:'Endodontie – den eigenen Zahn erhalten, statt ihn zu ersetzen.',img:'beratung',book:'schmerzen',body:'<p>Ein Zahn besteht aus dem harten Zahnschmelz, dem weicheren Zahnbein (Dentin) und dem Zahnmark bzw. Zahnnerv (Pulpa). Entzündet sich die Pulpa, kann eine Wurzelkanalbehandlung den Zahn retten.</p><h4>Der Ablauf</h4><ul class="tick"><li>'+check+'Entfernung des erkrankten Gewebes unter Betäubung</li><li>'+check+'Aufbereitung des Kanals mit feinen Feilen</li><li>'+check+'Desinfektion, Füllung und anschließende Versorgung</li></ul><div class="note-box"><b>Präzision:</b> Mit der elektronischen Längenmessung (VDW.GOLD® RECIPROC®) arbeiten wir besonders exakt.</div>'},
+    aesthetik:{t:'Zahnästhetik',teaser:'Bleaching, Veneers und ästhetischer Zahnersatz für ein strahlendes, natürlich schönes Lächeln.',lead:'Schöne Zähne, strahlendes Lächeln – Gesundheit, die man sieht.',img:'laecheln',book:'aesthetik',body:'<p>Zähne sollen nicht nur gesund sein, sondern auch gesund aussehen – denn ein strahlendes Lächeln ist ansteckend. Wir bieten Ihnen vier Wege zu einem schöneren Lächeln.</p><ul class="tick"><li>'+check+'<b>Professionelle Zahnreinigung:</b> entfernt Verfärbungen</li><li>'+check+'<b>Bleaching:</b> hellt die Zähne um mehrere Nuancen auf</li><li>'+check+'<b>Veneers:</b> hauchdünne Keramikschalen für kleine Korrekturen</li><li>'+check+'<b>Ästhetischer Zahnersatz:</b> natürlich wirkende Kronen und Brücken</li></ul><div class="note-box"><b>Besondere Expertise:</b> Als gelernte Zahntechnikerin bringt Frau Müller-Riecken fundiertes Wissen über Materialien und Ästhetik mit.</div>'},
+    prothetik:{t:'Prothetik',teaser:'Kronen, Brücken und Prothesen – gefertigt in zwei deutschen Meisterlaboren, für perfekten Sitz und Ästhetik.',lead:'Hochwertiger Zahnersatz mit perfektem Sitz und natürlichem Aussehen.',img:'praxisraum',book:'zahnersatz',body:'<p>Die zahnärztliche Prothetik befasst sich mit Entwicklung und Herstellung von Zahnersatz. Gelungener Zahnersatz braucht den perfekten Sitz, den richtigen Biss und ein natürliches Erscheinungsbild.</p><h4>Die Möglichkeiten</h4><ul class="tick"><li>'+check+'<b>Festsitzend:</b> Kronen, Brücken und Implantate</li><li>'+check+'<b>Herausnehmbar:</b> Teil- und Vollprothesen</li><li>'+check+'<b>Kombiniert:</b> z. B. Teleskopprothesen</li></ul><div class="note-box"><b>Made in Germany:</b> Sämtlicher Zahnersatz wird in zwei deutschen Meisterlaboren gefertigt.</div>'},
+    implantologie:{t:'Implantologie',teaser:'Künstliche Zahnwurzeln als besonders belastbarer Zahnersatz – Planung und Versorgung aus einer Hand.',lead:'Künstliche Zahnwurzeln – besonders haltbar und belastbar.',img:'behandlung',book:'zahnersatz',body:'<p>Implantate sind eine besonders haltbare und belastbare Form des Zahnersatzes: künstliche Zahnwurzeln, die über einige Monate fest mit dem Kieferknochen verwachsen.</p><h4>Ihre Vorteile</h4><ul class="tick"><li>'+check+'Optimal für Kaukraft und Sprache</li><li>'+check+'Ästhetische, langlebige Lösung</li><li>'+check+'Schont die Nachbarzähne</li><li>'+check+'Beugt dem Abbau des Kieferknochens vor</li></ul><h4>Unser Vorgehen</h4><p>Das Setzen des Implantats übernehmen erfahrene Fachpartner, Planung und finale Versorgung liegen in unserer Hand.</p></div>'}
+  };
+  var LEGAL={
+    impressum:{t:'Impressum',body:'<p><b>Angaben gemäß § 5 DDG</b></p><p>PrimeZahn GbR<br>Bebelplatz 12–13<br>24146 Kiel-Elmschenhagen</p><h4>Kontakt</h4><p>Telefon: +49 (0)431 · 78 10 75<br>Telefax: +49 (0)431 · 200 06 81<br>E-Mail: praxis@primezahn.de</p><h4>Berufsbezeichnung</h4><p>Zahnärztin – Berufsbezeichnung erworben in Deutschland.</p><h4>Zuständige Kammer</h4><p>Zahnärztekammer Schleswig-Holstein, Westring 498, 24106 Kiel · zahnaerztekammer-sh.de</p><h4>Kassenzahnärztliche Vereinigung</h4><p>KZV Schleswig-Holstein, Westring 498, 24106 Kiel · Tel. 0431 · 3897-0 · kzv-sh.de</p><div class="note-box"><b>Design-Demo:</b> Dieses Impressum dient nur der Vorschau. Vor Veröffentlichung sind Inhaberdaten und Pflichtangaben verbindlich zu prüfen.</div>'},
+    datenschutz:{t:'Datenschutz',body:'<p>Der Schutz Ihrer persönlichen Daten ist uns wichtig. In der finalen Website erläutert diese Seite ausführlich, welche Daten zu welchem Zweck erhoben werden (z. B. bei der Online-Terminbuchung), auf welcher Rechtsgrundlage dies geschieht und welche Rechte Ihnen zustehen.</p><h4>Terminbuchung</h4><p>Die in der Online-Terminbuchung eingegebenen Daten würden ausschließlich zur Bearbeitung Ihrer Terminanfrage verwendet und nicht an Dritte weitergegeben.</p><div class="note-box"><b>Design-Demo:</b> Es werden derzeit keine Daten verarbeitet oder gespeichert. Terminbuchung und Formulare sind nicht aktiv.</div>'}
+  };
+  var IMG=function(k){ return 'assets/img/'+k+'.jpg'; };
+
+  /* ---------- build Leistungen overview ---------- */
+  (function(){
+    var host=doc.getElementById('leistungenGroups'); if(!host) return;
+    var html='';
+    GROUPS.forEach(function(g){
+      html+='<div class="svc-group"><div class="svc-group-label"><span class="num">'+g.num+'</span><h3>'+g.label+'</h3><span class="ln"></span></div><div class="svc-grid">';
+      g.items.forEach(function(id){
+        var s=SERVICES[id];
+        html+='<a class="svc-card" href="#/leistung/'+id+'"><span class="svc-ic">'+ic(id)+'</span><h4>'+s.t+'</h4><p>'+s.teaser+'</p><span class="svc-more">Mehr erfahren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+      });
+      html+='</div></div>';
+    });
+    host.innerHTML=html;
+  })();
+
+  /* ---------- router ---------- */
+  var pages={}; doc.querySelectorAll('.page').forEach(function(p){ pages[p.getAttribute('data-route')]=p; });
+  var navLinks=Array.prototype.slice.call(doc.querySelectorAll('[data-nav]'));
+  var TITLES={start:'PrimeZahn – Moderne Zahnheilkunde in Kiel',praxis:'Die Praxis – PrimeZahn',leistungen:'Leistungen – PrimeZahn',team:'Team – PrimeZahn',karriere:'Karriere – PrimeZahn',kontakt:'Kontakt – PrimeZahn'};
+
+  function animateReveals(page){
+    var els=page.querySelectorAll('.reveal'); if(!els.length) return;
+    els.forEach(function(el){ el.classList.remove('in'); });
+    void page.offsetWidth;
+    requestAnimationFrame(function(){ els.forEach(function(el){ el.classList.add('in'); }); });
+  }
+  function fillDetail(id){
+    var s=SERVICES[id]; if(!s) return false;
+    doc.getElementById('ldCrumb').textContent=s.t;
+    doc.getElementById('ldTitle').textContent=s.t;
+    doc.getElementById('ldLead').textContent=s.lead;
+    var img=doc.getElementById('ldImg'); img.src=IMG(s.img); img.alt=s.t;
+    doc.getElementById('ldIcon').innerHTML=ic(id).replace('stroke-width="1.8"','stroke-width="2"');
+    doc.getElementById('ldBody').innerHTML=s.body;
+    doc.getElementById('ldCtaTitle').textContent='Termin für '+s.t;
+    var bookBtn=doc.getElementById('ldBook'); bookBtn.setAttribute('data-book', s.book||'');
+    // related: other services (up to 3)
+    var ids=Object.keys(SERVICES).filter(function(k){ return k!==id; });
+    var pick=[]; for(var i=0;i<ids.length && pick.length<3;i++){ pick.push(ids[(Object.keys(SERVICES).indexOf(id)+1+i)%ids.length]); }
+    var rel=''; pick.forEach(function(k){ var r=SERVICES[k]; rel+='<a class="related-card" href="#/leistung/'+k+'"><div><b>'+r.t+'</b><span>Mehr erfahren</span></div><span class="ra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>'; });
+    doc.getElementById('ldRelated').innerHTML=rel;
+    return true;
+  }
+  function fillLegal(which){
+    var l=LEGAL[which]; if(!l) return false;
+    doc.getElementById('lgCrumb').textContent=l.t;
+    doc.getElementById('lgTitle').textContent=l.t;
+    doc.getElementById('lgBody').innerHTML=l.body;
+    return true;
+  }
+  function parseHash(){
+    var h=(location.hash||'').replace(/^#\/?/,''); // strip "#/"
+    var parts=h.split('/').filter(Boolean);
+    return parts;
+  }
+  function render(){
+    var parts=parseHash();
+    var route=parts[0]||'start';
+    var navKey=route, title=TITLES[route]||'PrimeZahn';
+    var target=null;
+    // internal container routes must not be reached directly
+    if(route==='legal'){ location.replace('#/'); return; }
+    if(route==='leistung'){
+      if(!fillDetail(parts[1])){ location.replace('#/leistungen'); return; }
+      target=pages.leistung; navKey='leistungen'; title=SERVICES[parts[1]].t+' – PrimeZahn';
+    } else if(route==='impressum'||route==='datenschutz'){
+      fillLegal(route); target=pages.legal; navKey=''; title=LEGAL[route].t+' – PrimeZahn';
+    } else if(pages[route]){ target=pages[route]; }
+    else { location.replace('#/'); return; } // unknown route -> normalise URL to start
+
+    Object.keys(pages).forEach(function(k){ pages[k].hidden = (pages[k]!==target); });
+    navLinks.forEach(function(a){ var on=a.getAttribute('data-nav')===navKey; a.classList.toggle('active', on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    doc.title=title;
+    setNav(false);
+    if(bkDialog && bkDialog.open) bkDialog.close();
+    window.scrollTo(0,0);
+    animateReveals(target);
+    // focus the page heading for a11y (without scrolling)
+    var h1=target.querySelector('h1,[tabindex="-1"]'); if(h1){ try{ h1.focus({preventScroll:true}); }catch(e){ h1.focus(); } }
+  }
+  window.addEventListener('hashchange', render);
+  if(!location.hash){ location.replace('#/'); }
+  render();
+
+  /* ---------- BOOKING WIZARD ---------- */
+  var SERVICE_OPTS=[
+    {id:'erstberatung',label:'Erstberatung / Kennenlernen',ic:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'},
+    {id:'kontrolle',label:'Kontrolle & Vorsorge',ic:'<path d="M20 6 9 17l-5-5"/>'},
+    {id:'pzr',label:'Professionelle Zahnreinigung',ic:ICON.pzr},
+    {id:'schmerzen',label:'Zahnschmerzen / Akut',ic:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/>'},
+    {id:'aesthetik',label:'Bleaching & Ästhetik',ic:ICON.aesthetik},
+    {id:'zahnersatz',label:'Zahnersatz & Implantate',ic:ICON.prothetik},
+    {id:'kinder',label:'Termin für mein Kind',ic:'<circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/>'},
+    {id:'sonstiges',label:'Sonstiges Anliegen',ic:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'}
+  ];
+  var OPTLABEL={}; SERVICE_OPTS.forEach(function(o){ OPTLABEL[o.id]=o.label; });
+  var MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  var DOWS=['So','Mo','Di','Mi','Do','Fr','Sa'], DOWL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  var bkDialog=doc.getElementById('bookingDialog');
+  var state={service:null,serviceLabel:null,date:null,time:null}, step=1, bkFocus=null;
+  var elServices=doc.getElementById('bkServices'), elDates=doc.getElementById('bkDates');
+  var elNext=doc.getElementById('bkNext'), elBack=doc.getElementById('bkBack'), elSub=doc.getElementById('bkSub');
+
+  SERVICE_OPTS.forEach(function(o){
+    var b=doc.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('data-id',o.id);
+    b.innerHTML='<span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+o.ic+'</svg></span><b>'+o.label+'</b>';
+    b.addEventListener('click', function(){ state.service=o.id; state.serviceLabel=o.label; elServices.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); updateNav(); });
+    elServices.appendChild(b);
+  });
+  function buildDates(){
+    elDates.innerHTML='';
+    var base=new Date(); base.setHours(0,0,0,0);
+    var added=0,i=1;
+    while(added<18 && i<45){
+      var nd=new Date(base); nd.setDate(base.getDate()+i); i++;
+      var dow=nd.getDay(); if(dow<1||dow>5) continue; added++;
+      (function(d){
+        var chip=doc.createElement('button'); chip.type='button'; chip.className='date-chip';
+        chip.innerHTML='<div class="dow">'+DOWS[d.getDay()]+'</div><div class="dnum">'+d.getDate()+'</div><div class="mon">'+MONTHS[d.getMonth()].slice(0,3)+'</div>';
+        chip.addEventListener('click', function(){ state.date=d; state.time=null; elDates.querySelectorAll('.date-chip').forEach(function(x){x.classList.remove('sel');}); chip.classList.add('sel'); renderSlots(d); updateNav(); });
+        elDates.appendChild(chip);
+      })(nd);
+    }
+  }
+  function slotsFor(d){ var dow=d.getDay(); return {m:['09:00','09:30','10:00','10:30','11:00','11:30'], a:(dow===1||dow===2)?['14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30']:[]}; }
+  function taken(d,t){ var h=(d.getDate()*37+parseInt(t.replace(':',''),10))%7; return h===0||h===3; }
+  function renderSlots(d){
+    var wrap=doc.getElementById('bkSlotWrap'), s=slotsFor(d), html='', any=false;
+    function grid(list){ var g='<div class="slot-grid">'; list.forEach(function(t){ var tk=taken(d,t); if(!tk) any=true; g+='<button type="button" class="slot" data-t="'+t+'"'+(tk?' disabled':'')+'>'+t+'</button>'; }); return g+'</div>'; }
+    html+='<div class="slot-label">Vormittag</div>'+grid(s.m);
+    if(s.a.length){ html+='<div class="slot-label">Nachmittag</div>'+grid(s.a); } else { html+='<div class="bk-empty">An diesem Tag bieten wir nur Vormittagstermine an.</div>'; }
+    if(!any){ html+='<div class="bk-empty" style="color:var(--accent)">An diesem Tag sind alle Termine belegt – bitte wählen Sie einen anderen Tag.</div>'; }
+    wrap.innerHTML=html;
+    wrap.querySelectorAll('.slot:not(:disabled)').forEach(function(b){ b.addEventListener('click', function(){ state.time=b.getAttribute('data-t'); wrap.querySelectorAll('.slot').forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); updateNav(); }); });
+  }
+  function fmtDate(d){ return DOWL[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+  function mailOk(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+  function stepValid(n){
+    if(n===1) return !!state.service;
+    if(n===2) return !!(state.date&&state.time);
+    if(n===3){ return doc.getElementById('bkFirst').value.trim() && doc.getElementById('bkLast').value.trim() && mailOk(doc.getElementById('bkEmail').value.trim()) && doc.getElementById('bkPhone').value.trim().length>=5 && doc.getElementById('bkConsent').checked; }
+    return true;
+  }
+  function updateNav(){ elNext.disabled=!stepValid(step); elBack.style.visibility=step>1?'visible':'hidden'; elNext.textContent=step===4?'Termin verbindlich anfragen':'Weiter'; }
+  var SUBS={1:'Wählen Sie den Grund Ihres Besuchs.',2:'Wählen Sie Ihren Wunschtermin.',3:'Wie können wir Sie erreichen?',4:'Bitte prüfen Sie Ihre Angaben.'};
+  function goStep(n){
+    step=n;
+    doc.querySelectorAll('.bk-step').forEach(function(s){ s.classList.toggle('active', +s.getAttribute('data-step')===n); });
+    doc.querySelectorAll('#bkProgress .step').forEach(function(s){ var v=+s.getAttribute('data-s'); s.classList.toggle('active',v===n); s.classList.toggle('done',v<n); });
+    elSub.textContent=SUBS[n];
+    if(n===2 && !elDates.children.length) buildDates();
+    if(n===4) fillSummary();
+    updateNav(); doc.querySelector('.bk-body').scrollTop=0;
+  }
+  function fillSummary(){
+    var rows=[['Behandlung',state.serviceLabel||'–'],['Datum',state.date?fmtDate(state.date):'–'],['Uhrzeit',state.time?state.time+' Uhr':'–'],
+      ['Name',(doc.getElementById('bkFirst').value+' '+doc.getElementById('bkLast').value).trim()],
+      ['E-Mail',doc.getElementById('bkEmail').value.trim()],['Telefon',doc.getElementById('bkPhone').value.trim()],
+      ['Versicherung',(doc.querySelector('input[name=bkIns]:checked')||{}).value||'–']];
+    var msg=doc.getElementById('bkMsg').value.trim();
+    var html=rows.map(function(r){ return '<div class="srow"><span class="k">'+r[0]+'</span><span class="v">'+esc(r[1]||'–')+'</span></div>'; }).join('');
+    if(msg) html+='<div class="srow"><span class="k">Nachricht</span><span class="v">'+esc(msg)+'</span></div>';
+    doc.getElementById('bkSummary').innerHTML=html;
+  }
+  elNext.addEventListener('click', function(){ if(!stepValid(step)){ updateNav(); return; } if(step<4){ goStep(step+1); } else { submitBooking(); } });
+  elBack.addEventListener('click', function(){ if(step>1) goStep(step-1); });
+  ['bkFirst','bkLast','bkEmail','bkPhone'].forEach(function(id){ doc.getElementById(id).addEventListener('input', updateNav); });
+  doc.getElementById('bkConsent').addEventListener('change', updateNav);
+  function submitBooking(){
+    doc.getElementById('bkDoneSummary').innerHTML=doc.getElementById('bkSummary').innerHTML;
+    doc.getElementById('bkDoneText').textContent='Vielen Dank, '+(doc.getElementById('bkFirst').value.trim()||'')+'! In der finalen Website ginge Ihre Terminanfrage jetzt direkt an das Praxisteam – Sie erhielten die Bestätigung per E-Mail.';
+    doc.getElementById('bkWizard').hidden=true; doc.getElementById('bkDone').hidden=false;
+  }
+  function resetBooking(){
+    state={service:null,serviceLabel:null,date:null,time:null};
+    elServices.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel');});
+    elDates.innerHTML=''; doc.getElementById('bkSlotWrap').innerHTML='<div class="bk-empty">Bitte wählen Sie zuerst einen Tag.</div>';
+    ['bkFirst','bkLast','bkEmail','bkPhone','bkMsg'].forEach(function(id){ doc.getElementById(id).value=''; });
+    doc.getElementById('bkConsent').checked=false;
+    var g=doc.querySelector('input[name=bkIns][value=Gesetzlich]'); if(g) g.checked=true;
+    doc.getElementById('bkWizard').hidden=false; doc.getElementById('bkDone').hidden=true;
+    goStep(1);
+  }
+  function openBooking(preselect){
+    resetBooking();
+    if(preselect){ var b=elServices.querySelector('[data-id="'+preselect+'"]'); if(b) b.click(); }
+    if(typeof bkDialog.showModal==='function') bkDialog.showModal(); else bkDialog.setAttribute('open','');
+  }
+  // event delegation so dynamically-added [data-book] (detail page) also works
+  doc.addEventListener('click', function(e){
+    var t=e.target.closest && e.target.closest('[data-book]'); if(!t) return;
+    e.preventDefault(); bkFocus=t; var pre=t.getAttribute('data-book'); openBooking(pre||null);
+  });
+  doc.getElementById('bkClose').addEventListener('click', function(){ bkDialog.close(); });
+  doc.getElementById('bkFinish').addEventListener('click', function(){ bkDialog.close(); });
+  bkDialog.addEventListener('mousedown', function(e){ if(e.target===bkDialog) bkDialog.close(); });
+  bkDialog.addEventListener('close', function(){ if(bkFocus&&bkFocus.focus) bkFocus.focus(); });
+})();
+</script>
+
+</body>
+</html>
